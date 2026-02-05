@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COVID-19 India Stats</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f0f0;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        #stats {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            width: 180px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h2 {
+            margin: 0;
+            font-size: 32px;
+            color: #333;
+        }
+
+        .card p {
+            margin: 10px 0 0;
+            color: #555;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background: #333;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>India COVID-19 Stats</h1>
+    <button onclick="fetchCovidData()">Fetch Data</button>
+
+    <div id="stats"></div>
+
+    <script>
+        async function fetchCovidData() {
+            const url = "https://api.rootnet.in/covid19-in/stats/latest";
+
+            try {
+                let response = await fetch(url);
+                let result = await response.json();
+
+                if (result.success) {
+                    let data = result.data.summary;
+
+                    document.getElementById("stats").innerHTML = `
+                        <div class="card">
+                            <h2>${data.total}</h2>
+                            <p>Total Cases</p>
+                        </div>
+                        <div class="card">
+                            <h2>${data.discharged}</h2>
+                            <p>Recovered</p>
+                        </div>
+                        <div class="card">
+                            <h2>${data.deaths}</h2>
+                            <p>Deaths</p>
+                        </div>
+                    `;
+                } else {
+                    document.getElementById("stats").innerText = "Data not found!";
+                }
+
+            } catch (error) {
+                document.getElementById("stats").innerText = "Error fetching data.";
+                console.error(error);
+            }
+        }
+    </script>
+
+</body>
+
+</html>
